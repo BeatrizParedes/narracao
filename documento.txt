@@ -1,0 +1,560 @@
+﻿O que é: um mainframe é um computador de grande porte, feito para processar enormes volumes de dados e atender centenas ou milhares de usuários ao mesmo tempo. Diferente de um computador pessoal, ele não é feito para uso individual, mas sim para ser o 'cérebro' de grandes organizações, onde desempenho, confiabilidade e segurança são críticos.
+
+
+As principais características de um mainframe são: capacidade de processar milhões de transações por segundo, confiabilidade altíssima, segurança robusta, possibilidade de múltiplos usuários simultâneos e operação ininterrupta  mesmo quando precisam realizar manutenções –, funcionando 24 horas por dia, 7 dias por semana. Além disso, outra característica é que os mainframes tem uma compatibilidade retroativa, ou seja, programas escritos há décadas ainda funcionam e uma escalabilidade vertical, no qual, um único mainframe pode ser dividido em várias partições lógicas (LPARs). Cada partição funciona como se fosse um computador independente, com seu próprio sistema operacional. uma empresa pode rodar dezenas de sistemas dentro de um único chassi.
+
+
+Por que surgiram: Os mainframes surgiram nos anos 1950 para atender necessidades de governos, militares e empresas que precisavam processar dados em larga escala. Por exemplo, o IBM 701 foi usado em cálculos científicos e militares, e depois os bancos perceberam que poderiam usá-lo para processar milhões de transações financeiras com rapidez e precisão.
+
+
+Esses hardwares são gerenciados por SOs especifícos (como o IBM OS/360, z/OS, VM/370 - que são específicos para mainframe).
+
+
+Arquitetura e subsistemas
+Os mainframes são projetados com uma arquitetura modular e extremamente resiliente, formada por múltiplos processadores, engines especializados, sistemas de interconexão de alta velocidade e camadas de software otimizadas. Essa combinação permite processar milhões de transações simultâneas com confiabilidade quase absoluta.
+Um mainframe é como uma "cidade dentro de um único computador gigante". Ele tem várias "áreas especializadas", cada uma cuidando de uma função, para que tudo funcione rápido, seguro e sem parar.
+CPs e Engines Especializados (os “trabalhadores especializados”)
+Dentro do mainframe existem processadores (como cérebros) chamados CPs (Central Processors).
+Mas além deles, existem "trabalhadores especializados", que cuidam de tarefas específicas:
+zIIP → um “auxiliar” que cuida de trabalhos pesados no sistema principal (z/OS), mas de forma mais barata. É como terceirizar parte do trabalho sem gastar tanto.
+
+IFL → processador dedicado só para rodar Linux dentro do mainframe.
+
+SAP → um especialista em lidar com entrada e saída de dados (I/O), para que o processador principal não fique sobrecarregado.
+
+zEDC → um “compressor automático” de dados, que reduz espaço e acelera transmissões, mas direto no hardware (super rápido).
+
+Redes e Canais (as “estradas e pontes”)
+O mainframe não funciona sozinho: ele conversa o tempo todo com storages (onde ficam os dados), com a internet e com outros sistemas. Para isso, ele tem “vias de tráfego” próprias:
+FICON/FCP → são como rodovias exclusivas para levar e buscar dados em discos de armazenamento.
+
+OSA-Express → a ponte Ethernet que liga o mainframe à rede externa (internet, LAN, etc.).
+
+HiperSockets → uma rede interna invisível, que permite que programas dentro do mesmo mainframe conversem instantaneamente, sem cabos, direto pela memória. É como mandar uma mensagem de um prédio para outro pelo ar, sem trânsito.
+Parallel Sysplex (a “cidade em rede”)
+Imagine que você tem vários mainframes diferentes, mas eles se unem como se fossem um só cérebro gigante.
+Isso é o Parallel Sysplex → uma forma de juntar mainframes em cluster lógico, garantindo:
+alta disponibilidade (se um cai, o outro assume sem parar o serviço),
+
+mais desempenho,
+
+escalabilidade (cresce sem mudar nada no sistema).
+
+É como ter várias usinas de energia interligadas: se uma falha, a cidade não apaga.
+Sistemas Operacionais (os “governantes da cidade”)
+No mainframe, existem sistemas operacionais diferentes, cada um com uma função:
+z/OS → o principal. Ele é feito para cargas críticas, como rodar o sistema bancário ou de cartão de crédito de milhões de pessoas.
+
+z/VM → funciona como um síndico de condomínio: gerencia e cria milhares de máquinas virtuais dentro do mainframe.
+
+Linux on Z e LinuxONE → trazem o mundo moderno para dentro do mainframe, suportando containers, Kubernetes e tecnologias usadas em nuvem.
+
+Ecossistema de software
+Um mainframe não é só o “computador gigante”. Ele precisa de todo um ecossistema de software para funcionar, ou seja, programas e ferramentas que permitem que empresas usem essa máquina para o que ela faz de melhor: processar grandes volumes de dados com segurança e rapidez. Vamos por partes:
+Transação e dados
+Esses são os programas que controlam operações bancárias, registros e movimentações.
+CICS: é como um “gerente” que organiza milhões de transações por segundo, tipo saques em caixas eletrônicos ou compras com cartão.
+
+IMS: banco de dados muito rápido, usado há décadas em setores como aviação e bancos.
+
+Db2: banco de dados moderno da IBM, super seguro e confiável, como o “cofre digital” das empresas.
+
+MQ (Message Queue): funciona como o WhatsApp das empresas, garantindo que mensagens (dados) cheguem de um sistema para outro sem se perder.
+
+Linguagens de programação
+São as “línguas” que os mainframes entendem.
+               Clássicas:
+
+                  COBOL: muito usada em bancos e governos, criada nos anos 60, ainda roda bilhões de linhas de código hoje.
+
+                  PL/I e Assembly: linguagens antigas, mas poderosas, que continuam vivas em sistemas críticos.
+
+                     Modernas:
+
+                        Java, C/C++ e Python: sim, o mainframe também fala as linguagens atuais, o que facilita conectar sistemas antigos com soluções modernas.
+Ferramentas modernas
+Para manter os mainframes atualizados e integrados ao mundo da nuvem e da internet:
+                        Zowe: projeto de código aberto, criado para facilitar o trabalho dos desenvolvedores, trazendo uma interface mais amigável (como “apps modernos” para controlar o mainframe).
+
+                        z/OS Connect EE: faz uma ponte entre o mundo antigo e o novo, transformando funções antigas do mainframe em APIs (tipo abrir o banco por aplicativo no celular, mas usando tecnologia de décadas atrás por trás).
+
+                        OpenShift no LinuxONE: permite rodar containers e Kubernetes (tecnologias de nuvem), o que coloca o mainframe lado a lado com os servidores modernos da internet.
+Segurança
+Um mainframe é usado para dados supersensíveis: bancos, governo, saúde, cartões de crédito. Por isso, ele precisa ser extremamente seguro, e isso vai muito além de antivírus. É como se fosse um cofre de alta tecnologia com várias camadas de proteção.
+RACF – Controle de identidades
+                           RACF é como o porteiro da cidade do mainframe.
+
+                           Ele decide quem pode entrar, o que pode fazer e mantém registros detalhados de todas as atividades.
+
+                           Ajuda a evitar que pessoas não autorizadas acessem informações críticas.
+Pervasive Encryption – Criptografia total
+                              Imagine que todos os dados do mainframe estão trancados em cofres, mesmo quando estão sendo transmitidos ou guardados.
+
+                              É a criptografia em repouso (quando os dados estão guardados) e em trânsito (quando estão sendo enviados para outro sistema).
+
+                              Isso significa que mesmo que alguém consiga interceptar os dados, não conseguirá ler nada.
+Crypto Express + CPACF – Criptografia super rápida
+                                 Normalmente, criptografia deixa o computador mais lento.
+
+                                 No mainframe, existem “processadores especialistas” (Crypto Express e CPACF) que fazem a criptografia em hardware, muito mais rápido que o software.
+
+                                 É como ter uma máquina automática que tranca milhões de cofres por segundo.
+Secure Execution – Isolamento de dados em uso
+                                    Mesmo quando os dados estão sendo usados por programas, eles continuam protegidos.
+
+                                    Essa camada garante que nem mesmo outros programas ou administradores possam acessar informações sensíveis sem autorização.
+
+                                    É a base do chamado confidential computing, tecnologia que mantém os dados privados até enquanto estão sendo processados.
+Custos e otimização
+Mainframes são computadores caros, mas não se paga pelo hardware sozinho. A ideia é que cada centavo gasto valha a pena, porque ele substitui dezenas ou centenas de servidores comuns.
+Licenciamento – Como se paga pelo uso
+                                       Tradicionalmente, os mainframes eram cobrados por MSU/MLC (unidades de processamento), ou seja, quanto mais poder de processamento você usava, mais pagava.
+
+                                       Hoje, existem modelos mais flexíveis, como o Tailored Fit Pricing (TFP), que permite escolher quanto vai gastar de acordo com o uso real, sem pagar por capacidade que não usa.
+
+                                       É como alugar uma frota de caminhões: você paga apenas pelos que realmente utiliza, não por todos que poderiam estar disponíveis.
+Redução de custos – Como economizar sem perder performance
+                                          Engines especializadas (zIIP, IFL): processadores dedicados para tarefas específicas que reduzem a carga do processador principal e diminuem o valor do licenciamento.
+
+                                             Exemplo: zIIP cuida de parte do trabalho do z/OS, IFL roda Linux separadamente.
+
+                                                Compressão de dados (zEDC): os dados são automaticamente comprimidos pelo hardware, o que significa menos espaço em disco e menos tráfego de rede, economizando dinheiro e acelerando operações.
+Resumo simplificado:
+Os mainframes custam caro, mas há maneiras inteligentes de economizar:
+                                                1. Licenciamento flexível (TFP) → paga pelo que realmente usa.
+
+                                                2. Engines especializadas → trabalham em tarefas específicas, economizando recursos caros.
+
+                                                3. Compressão de dados → ocupa menos espaço e envia dados mais rápido.
+
+É como ter uma máquina gigante super eficiente, que faz o trabalho de centenas de computadores comuns gastando menos energia, espaço e dinheiro, se usada de forma otimizada.
+Evolução histórica
+                                                   1950-60: primeiros computadores corporativos.
+                                                   1964: IBM System/360.
+                                                   1970-90: redes, multitarefa, Parallel Sysplex.
+                                                   2000s: Linux on Z, Pervasive Encryption.
+                                                   2019-2022: IBM z15/z16 (IA on-chip com Telum).
+                                                   2025: IBM z17 (Telum II, IA, resiliência cibernética, otimização de nuvem híbrida).
+
+
+Agora, vamos à linha do tempo dos sistemas operacionais de mainframe.
+
+
+Anos 1950 – sem sistema operacional de verdade
+No início, como no IBM 701, não existia ainda um SO como conhecemos. O processamento era feito em lotes, usando cartões perfurados. Isso era muito limitado, porque só rodava um programa de cada vez, sem interação com o usuário.
+
+
+1960 – OS/360 (IBM System/360)
+Esse sistema operacional surgiu porque era preciso aproveitar melhor o hardware. O processamento em lote sozinho já não dava conta. O OS/360 trouxe a ideia de multiprogramação, ou seja, vários programas podiam ser carregados na memória e executados de forma intercalada. Isso aumentava muito a eficiência.
+Exemplo: uma empresa podia rodar relatórios contábeis e, ao mesmo tempo, processar a folha de pagamento, sem precisar esperar um terminar para começar o outro.
+
+
+1970 – MVS (Multiple Virtual Storage)
+O OS/360 ainda tinha limitações na quantidade de usuários. O MVS veio para resolver isso, permitindo centenas de usuários simultaneamente com isolamento de processos. Ou seja, se um programa falhasse, não derrubava todo o sistema.
+Exemplo: bancos começaram a usar esse recurso para que milhares de clientes pudessem acessar suas contas ao mesmo tempo, sem risco de travar o sistema inteiro.
+
+
+1990 – OS/390
+Com a chegada da internet e redes mais complexas, o MVS sozinho já não atendia. Surge o OS/390, que integrava recursos de rede e sistemas distribuídos. Agora, o mainframe podia conversar melhor com outros servidores e estações de trabalho.
+Exemplo: governos passaram a usar mainframes para integrar bases de dados de diferentes órgãos.
+
+
+2000 até hoje – z/OS
+O OS/390 evoluiu para o z/OS, que é usado até hoje. Ele surgiu porque o mundo digital exigia conectividade, big data, cloud e inteligência artificial. O diferencial é que, mesmo com essas novas tecnologias, ele manteve a característica principal dos mainframes: processar milhões de transações por segundo com altíssima confiabilidade e disponibilidade 24 horas por dia.
+Exemplo: quando usamos cartão de crédito ou fazemos uma transferência bancária, é quase certo que um mainframe com z/OS está processando aquela operação.
+
+
+Situação atual
+                                                    70% do valor das transações globais ainda passa por mainframes.
+                                                    Base de operações críticas em bancos, seguros, governo, cartões e varejo.
+                                                    Consolidação com LinuxONE e integração com OpenShift para workloads em containers.
+                                                    Suporte a cloud híbrida e confidential computing.
+
+
+Por fim, se compararmos com outros sistemas operacionais como Windows, Linux ou macOS, vemos que eles foram feitos para facilitar a vida do usuário comum. Já os sistemas operacionais de mainframe evoluíram sempre em resposta à necessidade de processar mais, atender mais usuários e integrar novas tecnologias, mas sempre com foco em segurança e confiabilidade.
+
+
+Historicamente, linguagens como COBOL e Assembler dominaram o desenvolvimento em mainframes, principalmente em sistemas bancários e de seguros. Hoje, além delas, também é possível rodar linguagens modernas, como Java e Python, integradas ao z/OS.
+
+
+A segurança é um dos maiores diferenciais: sistemas de mainframe possuem controle rígido de acesso, criptografia nativa e auditoria detalhada, atendendo requisitos críticos de bancos, governos e saúde. Por isso, ataques bem-sucedidos contra mainframes são extremamente raros.
+
+
+
+
+Por que usar mainframes hoje
+Mainframes continuam sendo usados porque oferecem vantagens únicas que nenhum outro tipo de computador consegue substituir totalmente para cargas críticas.
+ Disponibilidade extrema
+                                                    Mainframes podem operar anos sem precisar desligar.
+
+                                                    Bancos, companhias aéreas e governos precisam que os sistemas estejam sempre online, 24/7/365.
+
+                                                    É como uma usina de energia que nunca para: mesmo em manutenção, continua fornecendo serviço.
+
+2. Segurança
+                                                       Dados são criptografados o tempo todo, em repouso e em trânsito.
+
+                                                       Atende normas regulatórias rigorosas (PCI-DSS, LGPD, HIPAA, GDPR).
+
+                                                       É como uma fortaleza digital com várias camadas de proteção: ninguém entra sem permissão, e tudo que passa é protegido.
+
+3. Escala de transações
+                                                          Mainframes conseguem processar milhões de operações ao mesmo tempo, sem perder velocidade ou estabilidade.
+
+                                                          Exemplo: cartões de crédito, saques bancários, reservas de passagens aéreas.
+
+                                                          Imagine uma loja gigante que atende milhões de clientes simultaneamente, sem filas ou travamentos.
+
+4. Consolidação
+                                                             Um único mainframe pode substituir centenas ou milhares de servidores x86 menores.
+
+                                                             Isso significa menos espaço físico, menos energia elétrica e menor custo de operação, mesmo sendo caro de comprar.
+
+                                                             É como ter um prédio enorme que substitui dezenas de prédios pequenos espalhados pela cidade.
+
+5. Proteção de legado
+                                                                Mainframes conseguem rodar programas escritos há décadas (COBOL, PL/I) sem precisar reescrever tudo.
+
+                                                                Mantém sistemas antigos críticos funcionando, como bancos e seguros, enquanto se conecta a tecnologias novas.
+
+                                                                É como um carro antigo que ainda funciona perfeitamente, mas com acessórios modernos conectados via Bluetooth.
+
+6. Integração moderna
+                                                                   Mainframes hoje suportam APIs, containers e nuvem híbrida.
+
+                                                                   Sistemas antigos podem se comunicar com aplicativos modernos de celular, web e nuvem.
+
+                                                                   Isso permite que empresas continuem usando sistemas confiáveis e ao mesmo tempo aproveitem inovações tecnológicas.
+
+Resumo simplificado:
+Os mainframes são usados hoje porque oferecem:
+                                                                     1. Nunca param (alta disponibilidade).
+
+                                                                     2. Protegem dados como um cofre (segurança).
+
+                                                                     3. Atendem milhões de transações simultaneamente (escala).
+
+                                                                     4. Substituem dezenas de servidores menores (consolidação).
+
+                                                                     5. Mantêm sistemas antigos funcionando (proteção de legado).
+
+                                                                     6. Conectam-se ao mundo moderno (integração moderna).
+Quando usar (ou não) mainframes
+Nem toda empresa ou sistema precisa de um mainframe. Ele é ideal para situações específicas, e seria desperdício em outros casos.
+Quando usar mainframes
+                                                                        1. OLTP massivo e crítico
+
+                                                                            OLTP = processamento de transações online, ou seja, sistemas que recebem milhões de operações em tempo real.
+
+                                                                            Exemplo: bancos, cartões de crédito, companhias aéreas.
+
+                                                                            É como um supermercado gigantesco que precisa atender milhões de clientes ao mesmo tempo sem filas.
+
+                                                                              2. RTO/RPO rigorosos, sem janelas de parada
+
+                                                                                  RTO = quanto tempo leva para voltar ao normal depois de uma falha.
+
+                                                                                  RPO = quanto de dados você pode perder em caso de falha.
+
+                                                                                  Mainframes praticamente não têm downtime, garantindo continuidade absoluta.
+
+                                                                                    3. Governança e segurança máximas
+
+                                                                                        Empresas que lidam com dados sensíveis (financeiro, saúde, governo) precisam de controle total de quem acessa os dados e de conformidade com leis e regulamentos.
+
+                                                                                        É como uma fortaleza com porteiro, câmeras e cofres digitais.
+
+                                                                                          4. Consistência e centralização de dados
+
+                                                                                              Todos os dados ficam centralizados e sincronizados, evitando erros de versões diferentes ou sistemas espalhados.
+
+                                                                                              Exemplo: evitar que um cliente veja saldo errado em diferentes canais bancários.
+
+ Quando não usar mainframes
+                                                                                                1. Workload esporádico ou pequeno
+
+                                                                                                    Se você só precisa de processamento ocasional, não vale a pena investir em um mainframe.
+
+                                                                                                    Exemplo: uma startup que faz poucas transações diárias.
+
+                                                                                                      2. Demandas de GPU massiva ou IA
+
+                                                                                                          Treinar modelos de inteligência artificial pesados (como GPT ou imagens) precisa de GPUs dedicadas, algo mais eficiente em nuvens públicas do que em mainframes.
+
+Resumo simplificado:
+                                                                                                             Use mainframes quando precisa de muitas transações, segurança, centralização e uptime extremo.
+
+                                                                                                             Não use para tarefas pequenas, esporádicas ou que demandem GPUs para IA, porque outros sistemas são mais eficientes.
+
+
+Modernização
+Mesmo sendo uma tecnologia de décadas, os mainframes evoluíram para se integrar com o mundo moderno de software, nuvem e desenvolvimento ágil.
+1. API-ficação
+                                                                                                                Mainframes rodam sistemas antigos, como CICS, IMS e Db2, que guardam dados e processam transações.
+
+                                                                                                                API-ficação significa transformar essas funções em APIs REST, que podem ser acessadas por aplicativos modernos de celular, web ou nuvem.
+
+                                                                                                                É como pegar um sistema antigo e colocar uma porta moderna para ele se comunicar com tudo o que existe hoje.
+
+2. DevOps moderno
+                                                                                                                   Ferramentas como Zowe, VS Code e pipelines CI/CD permitem que desenvolvedores criem, testem e implantem software no mainframe de forma ágil e automatizada, igual ao desenvolvimento em nuvem.
+
+                                                                                                                   Isso moderniza a operação, tornando a manutenção mais rápida e menos propensa a erros.
+
+                                                                                                                   É como transformar a cozinha de um restaurante tradicional em uma linha de produção automatizada: tudo flui mais rápido.
+
+3. Containers e OpenShift/Linux on Z
+                                                                                                                      Containers permitem rodar aplicações isoladas e portáveis.
+
+                                                                                                                      No mainframe, é possível usar OpenShift e Linux on Z para executar workloads modernos de cloud, junto com os sistemas antigos.
+
+                                                                                                                      É como construir apartamentos modernos dentro de um prédio antigo, mantendo a infraestrutura robusta e segura.
+
+4. Observabilidade
+                                                                                                                         Mainframes geram dados de operação e desempenho via SMF (System Management Facility).
+
+                                                                                                                         Empresas usam essas informações para monitorar performance, custos e otimização de recursos.
+
+                                                                                                                         É como ter câmeras e sensores inteligentes dentro da cidade do mainframe, mostrando exatamente onde está cada problema ou gargalo.
+
+Resumo simplificado:
+A modernização transforma mainframes antigos em plataformas compatíveis com tecnologias modernas:
+                                                                                                                           1. APIs → conectam sistemas legados com apps atuais.
+
+                                                                                                                           2. DevOps moderno → agiliza desenvolvimento e deploy.
+
+                                                                                                                           3. Containers → permitem rodar workloads modernos de forma segura e isolada.
+
+                                                                                                                           4. Observabilidade → monitoramento em tempo real para performance e custos.
+
+
+ Mainframes na nuvem
+1. Mainframe tradicional x Nuvem
+                                                                                                                               Um mainframe tradicional é um computador físico gigante que fica dentro do datacenter da empresa.
+
+                                                                                                                               Quando falamos de mainframe na nuvem, não significa que ele se transforma em qualquer servidor na nuvem. Ele continua sendo um mainframe, mas a empresa acessa e paga pelo uso dele via provedores de nuvem.
+
+2. Como funciona
+Existem basicamente duas formas:
+                                                                                                                                 1. Cloud privada de mainframe
+
+                                                                                                                                     O mainframe continua físico, mas fica hospedado em um datacenter de nuvem privada.
+
+                                                                                                                                     A empresa não precisa manter o hardware, só gerencia acesso e aplicações.
+
+                                                                                                                                       2. Mainframe como serviço (Mainframe-as-a-Service)
+
+                                                                                                                                           Provedores como IBM oferecem mainframe sob demanda.
+
+                                                                                                                                           Você cria instâncias de z/OS, Linux on Z ou aplicações, e paga pelo que usa.
+
+                                                                                                                                           Funciona como alugar um mainframe, sem precisar comprar nem manter o hardware.
+
+3. Vantagens
+                                                                                                                                              Escalabilidade: aumenta ou diminui capacidade sem instalar novos servidores.
+
+                                                                                                                                              Integração com tecnologias modernas: APIs, containers, Kubernetes e DevOps.
+
+                                                                                                                                              Redução de custos: paga pelo uso, sem investir pesado em hardware próprio.
+
+                                                                                                                                              Alta disponibilidade e segurança: mesmo na nuvem, mantém a confiabilidade do mainframe.
+
+4. Exemplo prático
+                                                                                                                                                 Um banco pode ter seu core banking rodando no mainframe na nuvem.
+
+                                                                                                                                                 Um aplicativo de celular consulta dados via API (z/OS Connect).
+
+                                                                                                                                                 A empresa não precisa manter mainframe físico no prédio, mas ainda conta com milhões de transações por segundo, segurança e confiabilidade.
+
+ 1. Quanto custa montar um mainframe
+                                                                                                                                                    Mainframes não são vendidos como PCs (um gabinete com preço fixo). Eles são oferecidos como soluções completas pela IBM (líder nesse mercado).
+
+                                                                                                                                                    O custo depende da configuração (número de processadores, memória, discos, software, licenciamento).
+
+                                                                                                                                                    Estimativas (baseadas em valores divulgados):
+
+                                                                                                                                                       Modelos de entrada (IBM z15 T02, por exemplo): a partir de US$ 250 mil a US$ 500 mil.
+
+                                                                                                                                                       Modelos grandes (IBM z16, top de linha): podem chegar a US$ 5 a 10 milhões.
+
+                                                                                                                                                          Além do hardware, há custos de manutenção anual, energia, refrigeração e licenciamento de software (z/OS, DB2, CICS, IMS, etc.), que podem ultrapassar milhões por ano em grandes bancos.
+
+2. Quantos mainframes são necessários para um banco
+                                                                                                                                                             Em geral, um único mainframe de grande porte já atende um banco inteiro nacional.
+
+                                                                                                                                                             Exemplo:
+
+                                                                                                                                                                Banco Itaú, Bradesco e BB utilizam 1 a 3 mainframes IBM de última geração, com redundância geográfica (um em SP, outro no RJ, etc.).
+
+                                                                                                                                                                   A lógica é:
+
+                                                                                                                                                                      1 mainframe principal processando todas as transações.
+
+                                                                                                                                                                      1 mainframe espelho para redundância (disaster recovery).
+
+                                                                                                                                                                      Grandes bancos podem ter 3 ou mais, mas não centenas — porque a arquitetura é projetada para concentrar milhões de transações num só sistema.
+
+ 3. Como usar “engines” (motores de processamento no mainframe)
+                                                                                                                                                                       Nos mainframes IBM, os processadores são chamados de “engines”.
+
+                                                                                                                                                                         Eles podem ser configurados para funções diferentes:
+
+                                                                                                                                                                            CP (Central Processor): processa aplicações z/OS.
+
+                                                                                                                                                                            zIIP (z Integrated Information Processor): otimiza cargas de trabalho como SQL e APIs, reduzindo custos de licenciamento.
+
+                                                                                                                                                                            zAAP (z Application Assist Processor – legado): Java.
+
+                                                                                                                                                                            IFL (Integrated Facility for Linux): roda Linux no mainframe.
+
+                                                                                                                                                                            ICF (Internal Coupling Facility): comunicação em clusters.
+
+                                                                                                                                                                               O administrador pode alocar engines para diferentes workloads e balancear conforme a demanda.
+
+                                                                                                                                                                               Exemplo prático:
+
+                                                                                                                                                                                  Um banco pode ter 10 CPs ativos para transações bancárias,
+
+                                                                                                                                                                                  5 zIIPs para workloads de analytics e APIs,
+
+                                                                                                                                                                                  2 IFLs para rodar containers Linux com microserviços.
+
+ Resumo direto:
+                                                                                                                                                                                     Um mainframe custa centenas de milhares a milhões de dólares.
+
+                                                                                                                                                                                     Um banco de grande porte precisa de 1 a 3 mainframes para dar conta de milhões de transações/dia com redundância.
+
+                                                                                                                                                                                     Os engines são núcleos de processamento especializados que o administrador configura para diferentes tipos de workload (z/OS, Linux, Java, banco de dados, APIs).
+
+ Como funcionam as licenças em mainframe (IBM zSystems)
+1. Licença do sistema operacional
+                                                                                                                                                                                        O sistema operacional principal é o z/OS (proprietário da IBM).
+
+                                                                                                                                                                                        Ele não vem incluso no hardware — é licenciado separadamente.
+
+                                                                                                                                                                                        O custo do z/OS é baseado em MIPS ou MSUs (medida de capacidade de processamento).
+
+                                                                                                                                                                                           MIPS (Million Instructions Per Second): quanto mais instruções o mainframe processa, mais você paga.
+
+                                                                                                                                                                                           MSU (Million Service Units): métrica mais atual da IBM, ajustada por eficiência.
+
+ Ou seja: quanto mais carga de processamento o banco usa, maior a fatura de licenciamento.
+2. Licença de middlewares
+                                                                                                                                                                                              O mainframe não roda apenas o SO. Ele depende de camadas de software da IBM para bancos de dados e transações:
+
+                                                                                                                                                                                                 Db2 (banco de dados relacional).
+
+                                                                                                                                                                                                 IMS (Information Management System, muito usado em bancos antigos).
+
+                                                                                                                                                                                                 CICS (Customer Information Control System, para transações bancárias).
+
+                                                                                                                                                                                                    Cada um desses produtos também é licenciado por MSU ou por capacidade de processador.
+
+3. Softwares de terceiros
+                                                                                                                                                                                                       Além da IBM, muitos bancos compram soluções de BMC, Broadcom, Rocket Software etc.
+
+                                                                                                                                                                                                       Esses também são licenciados por uso, MSU ou assinatura anual.
+
+4. Modelos de Licenciamento IBM
+A IBM oferece diferentes esquemas de precificação:
+                                                                                                                                                                                                          MLC (Monthly License Charge): cobrança mensal variável, conforme o pico de uso em MSUs.
+
+                                                                                                                                                                                                          OTC (One-Time Charge): licença perpétua (mas exige manutenção anual).
+
+                                                                                                                                                                                                          Enterprise Capacity Solution (ECS): pacotes para grandes clientes, com descontos.
+
+                                                                                                                                                                                                          Container Pricing: modelo mais moderno, em que se paga por workload específico (exemplo: API ou Java), ao invés de por toda a capacidade do mainframe.
+
+5. Impacto prático em bancos
+                                                                                                                                                                                                             Muitas vezes, o hardware é até “barato” perto da licença de software.
+
+                                                                                                                                                                                                             Exemplo:
+
+                                                                                                                                                                                                                Um banco pode comprar um mainframe de US$ 3 milhões,
+
+                                                                                                                                                                                                                Mas pagar US$ 10–20 milhões/ano em licenças de software (z/OS, Db2, CICS, etc.).
+
+                                                                                                                                                                                                                   Por isso, existe a figura do capacity planning: equipes que ficam ajustando o uso de engines e workloads para não ultrapassar limites de MSU e disparar custos.
+
+ Resumindo:
+                                                                                                                                                                                                                      O hardware é pago uma vez (caro, mas direto).
+
+                                                                                                                                                                                                                      O software (z/OS + middlewares) é licenciado por capacidade de processamento (MSUs).
+
+                                                                                                                                                                                                                      O custo pode ser mensal, anual ou por workload.
+
+                                                                                                                                                                                                                      Em bancos, a licença de software geralmente custa mais do que o próprio mainframe.
+
+ O que é o licenciamento flexível
+É um modelo de contrato em que a empresa não paga apenas pelo pico de processamento (como no MLC clássico), mas pode escolher como e quando pagar, de acordo com seu perfil de uso.
+A IBM chama isso de IBM Tailored Fit Pricing (TFP), que tem duas modalidades principais:
+
+
+ 1. Licenciamento por Capacidade (TFP Enterprise Capacity)
+                                                                                                                                                                                                                         A empresa paga um valor fixo mensal ou anual baseado em uma capacidade contratada de MSUs.
+
+                                                                                                                                                                                                                         Se usar mais, paga um adicional ou precisa renegociar.
+
+                                                                                                                                                                                                                         Se usar menos, continua pagando o mínimo contratado.
+
+ Exemplo:
+Um banco contrata 10.000 MSUs fixos por mês.
+                                                                                                                                                                                                                            Se usar 9.000 ou 10.000 → paga o mesmo.
+
+                                                                                                                                                                                                                            Se usar 12.000 → paga extra sobre os 2.000 excedentes.
+
+ É como um “plano pós-pago” de celular: você tem uma franquia e paga extra se passar.
+
+
+ 2. Licenciamento por Workload (TFP Enterprise Consumption)
+                                                                                                                                                                                                                               Aqui você paga conforme o consumo real acumulado no período (normalmente no ano).
+
+                                                                                                                                                                                                                               Funciona como um “contador de MSUs”.
+
+                                                                                                                                                                                                                               Se num mês você usar pouco e no outro muito, o custo é nivelado pelo total anual.
+
+ Exemplo:
+                                                                                                                                                                                                                                  Janeiro: 5.000 MSUs
+
+                                                                                                                                                                                                                                  Fevereiro: 15.000 MSUs
+
+                                                                                                                                                                                                                                  Ano: 120.000 MSUs → calculado numa média.
+
+ É como um “plano pré-pago com rollover”: você compra um pacote anual e vai gastando.
+
+
+ 3. Container Pricing (flexível por workload)
+                                                                                                                                                                                                                                     Criado para workloads modernos (API, Java, blockchain, IA).
+
+                                                                                                                                                                                                                                     O cliente paga apenas pelo workload específico, não pelo mainframe todo.
+
+                                                                                                                                                                                                                                     Exemplo: “Pagar apenas pelo consumo de APIs abertas no z/OS Connect”.
+
+Isso é útil porque muitos bancos querem rodar novas aplicações em Linux on Z sem aumentar o custo do z/OS.
+
+
+ Comparação rápida
+Modelo
+	Como funciona
+	Vantagem
+	Risco
+	MLC tradicional
+	Cobra pelo pico mensal de MSU
+	Simples de medir
+	Muito caro e imprevisível
+	TFP Capacidade
+	Valor fixo por capacidade contratada
+	Previsibilidade
+	Pode pagar por ociosidade
+	TFP Consumo
+	Paga pelo uso acumulado anual
+	Flexível, evita susto de pico
+	Difícil prever orçamento
+	Container Pricing
+	Paga só pelo workload específico
+	Bom para novas apps
+	Pode exigir renegociação
+	
+
+ Resumindo:
+O licenciamento flexível é a evolução do modelo clássico da IBM, permitindo que bancos e grandes empresas tenham mais previsibilidade e menos surpresas na fatura, pagando de acordo com capacidade contratada, consumo real ou workload específico.
